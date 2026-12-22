@@ -1,7 +1,7 @@
-"""Draws the network map and line strips in assets/readme/.
+"""Draws the network map in assets/readme/.
 
 Run: pip install fonttools && python scripts/draw.py
-Text is converted to outlines, so the maps look the same on every machine.
+Text is converted to outlines, so the map looks the same on every machine.
 """
 from math import hypot
 from pathlib import Path
@@ -153,48 +153,7 @@ def network(theme):
     return b
 
 
-def strip(key, title, stops, loop=None):
-    """One line as a strip map. stops: (name, sub, transfers). loop: (from, to, text), indexes into stops."""
-    def draw(theme):
-        b = Board(theme, 1200, 252, f"{LINES[key]} line", title)
-        y, x0, x1 = 112, 150, 1090
-        xs = [round(x0 + i * (x1 - x0) / (len(stops) - 1)) for i in range(len(stops))]
-        if loop:
-            i, j, note = loop
-            a, c, up = xs[i], xs[j], y - 58
-            s = 1 if c > a else -1
-            end = y - 30
-            b.add(f'<path d="{b.track([(a, y), (a, up), (c, up), (c, end)], 18)}" fill="none" stroke="{b.t["ink"]}" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>')
-            b.add(f'<path d="M{c - 9} {end - 5}L{c} {end + 7}L{c + 9} {end - 5}z" fill="{b.t["ink"]}"/>')
-            b.text((a + c) / 2, up - 13, note, 20, "s", "ink", "middle")
-        pts = [(xs[0], y), (xs[-1], y)]
-        b.line(key, pts)
-        b.train(pts, 9, 3)
-        b.bullet(66, y, key, 31)
-        for x, (name, sub, via) in zip(xs, stops):
-            b.stop(x, y, None if via else key)
-            b.label(x, y + 54, name, sub)
-            for n, v in enumerate(via):
-                b.bullet(x + (n - (len(via) - 1) / 2) * 32, y + 104, v, 13)
-        return b
-    return draw
-
-
-BOARDS = {
-    "network": network,
-    "retrieval": strip("R", "Documents are read with OCR and VLMs, embedded, indexed and retrieved; weak matches go to web search before the answer is generated.", [
-        ("Documents", "scans, PDFs", ""), ("Read", "OCR + VLMs", "M"), ("Embed", "text to vectors", ""), ("Index", "Qdrant", "A"),
-        ("Retrieve", "nearest chunks", ""), ("Generate", "LiteLLM", "AM"), ("Answer", "from sources", "")], (4, 5, "weak match? web search")),
-    "agents": strip("A", "A router sends each request to specialist agents that use tools; output is checked before it is returned.", [
-        ("Request", "users, systems", ""), ("Route", "LangGraph", ""), ("Specialists", "CrewAI", ""), ("Tools", "MCP, n8n", "R"),
-        ("Check", "typed output", ""), ("Respond", "FastAPI", "")], (4, 2, "check failed? back to the specialist")),
-    "models": strip("M", "A versioned dataset feeds fine-tuning, evaluation, registry, serving and a gateway; weak runs are trained again.", [
-        ("Dataset", "DVC", ""), ("Fine-tune", "QLoRA, PEFT", ""), ("Evaluate", "W&B, MLflow", ""), ("Register", "MLflow", ""),
-        ("Serve", "vLLM", "P"), ("Gateway", "LiteLLM", "RA")], (2, 1, "not better? train again")),
-    "platform": strip("P", "A git push is built, released with Helm, synced by Argo CD and run on Kubernetes in Azure; a rollback is a git revert.", [
-        ("Push", "git", ""), ("Build", "GitHub Actions", ""), ("Release", "Helm", ""), ("Sync", "Argo CD", ""),
-        ("Run", "Kubernetes", "M"), ("Host", "Azure, Terraform", "")], (3, 0, "bad release? git revert")),
-}
+BOARDS = {"network": network}
 
 if __name__ == "__main__":
     out = ROOT / "assets/readme"
