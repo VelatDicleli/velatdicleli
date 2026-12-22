@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/network-dark.svg">
-    <img src="./assets/readme/network-light.svg" width="100%" alt="Velat Dicleli, Applied AI Engineer. A transit map of an AI system: the retrieval, agents, models and platform lines meet at shared stations such as the vector index, LiteLLM, vLLM and Kubernetes.">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg">
+    <img src="./assets/readme/hero-light.svg" width="100%" alt="Velat Dicleli, Applied AI Engineer. I build the whole machine, not just the model. A document is scanned, stored for vector search, handled by agents and run on GPU racks until an answer comes out, all on one Kubernetes platform.">
   </picture>
 </p>
 
